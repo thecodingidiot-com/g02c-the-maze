@@ -16,11 +16,24 @@ following you.**
 
 Working through g02c alongside the implementation pages?
 
+You write the sources. The tester, the maze, `libtci/` and the art
+generator come from this repository:
+
 ```bash
-git clone https://github.com/thecodingidiot-com/g02c-the-maze.git
-cp g02c-the-maze/test.sh ~/g02c-practice/
-cd ~/g02c-practice
-bash test.sh
+git clone https://github.com/thecodingidiot-com/g02c-the-maze.git ~/g02c-repo
+mkdir -p ~/g02c-practice/solution
+cp -r ~/g02c-repo/test.sh ~/g02c-repo/fixtures ~/g02c-practice/
+cp -r ~/g02c-repo/solution/libtci ~/g02c-repo/solution/gen_assets.sh \
+    ~/g02c-practice/solution/
+cd ~/g02c-practice/solution
+```
+
+When your build is complete:
+
+```bash
+cd ~/g02c-practice/solution
+bash gen_assets.sh
+bash ../test.sh
 ```
 
 All tests must pass before the chapter is complete.
