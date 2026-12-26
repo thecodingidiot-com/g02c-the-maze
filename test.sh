@@ -7,10 +7,10 @@
 # Uint8 and the scancode constants, but they call no SDL function, which
 # is what makes a headless tester possible at all.
 #
-# Copy this file and fixtures/ into your working directory, build with
-# 'make re', then run:
+# Copy this file and fixtures/ into ~/g02c-practice, then run it from
+# your sources in ~/g02c-practice/solution:
 #
-#   bash test.sh
+#   bash ../test.sh
 
 set -o pipefail
 
@@ -59,7 +59,7 @@ fi
 # ── the SDL-free logic tester ────────────────────────────────────────────────
 
 if [[ ! -f "${FIXTURES}/maze1.txt" ]]; then
-    fail "fixtures/maze1.txt found" "keep the g02c-the-maze clone alongside your working directory"
+    fail "fixtures/maze1.txt found" "copy fixtures/ from the g02c-the-maze repo next to test.sh"
     exit 1
 fi
 cp "${FIXTURES}/maze1.txt" "$WORK_DIR/maze1.txt"
